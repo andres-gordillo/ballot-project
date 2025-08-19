@@ -1,0 +1,450 @@
+.ballot-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  background: rgba(0, 155, 134, 0.15);
+  border: 1px solid rgba(0, 155, 134, 0.2);
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin-bottom: 30px;
+  position: sticky;
+  top: 20px;
+  z-index: 10;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.progress-indicator:hover {
+  background: rgba(0, 155, 134, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 155, 134, 0.2);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progress-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(0, 155, 134, 0.3);
+}
+
+.progress-count {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.progress-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #009b86 0%, #34ac9c 100%);
+  border-radius: 5px;
+  transition: width 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.progress-percentage {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  min-width: 45px;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 155, 134, 0.3);
+}
+
+.ballot-content {
+  margin-bottom: 50px;
+}
+
+.clear-selections-button {
+  background: linear-gradient(135deg, #009b86 0%, #34ac9c 100%);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 180px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 155, 134, 0.3);
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 155, 134, 0.3);
+}
+
+.clear-selections-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.4s ease;
+}
+
+.clear-selections-button:hover {
+  background: linear-gradient(135deg, #34ac9c 0%, #009b86 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 155, 134, 0.4);
+}
+
+.clear-selections-button:hover::before {
+  left: 100%;
+}
+
+.clear-selections-button:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.clear-selections-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 155, 134, 0.3);
+}
+
+.submit-section {
+  text-align: center;
+  padding: 40px 0;
+  border-top: 1px solid rgba(0, 155, 134, 0.2);
+  margin-top: 25px;
+  position: relative;
+  background: rgba(0, 155, 134, 0.05);
+  border-radius: 16px;
+}
+
+.submit-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #009b86, transparent);
+  border-radius: 1px;
+}
+
+.submit-button {
+  background: linear-gradient(135deg, #009b86 0%, #34ac9c 100%);
+  color: #ffffff;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 200px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 155, 134, 0.3);
+}
+
+.submit-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.4s ease;
+}
+
+.submit-button:hover:not(.disabled) {
+  background: linear-gradient(135deg, #34ac9c 0%, #009b86 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 155, 134, 0.4);
+}
+
+.submit-button:hover:not(.disabled)::before {
+  left: 100%;
+}
+
+.submit-button:focus:not(.disabled) {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.submit-button.disabled {
+  background: linear-gradient(135deg, #666666 0%, #888888 100%);
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.submit-button.disabled:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.selections-count {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  padding: 8px 16px;
+  background: rgba(0, 155, 134, 0.1);
+  border-radius: 20px;
+  display: inline-block;
+  border: 1px solid rgba(0, 155, 134, 0.2);
+}
+
+/* Loading state */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  position: relative;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(0, 155, 134, 0.2);
+  border-top: 3px solid #009b86;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 16px rgba(0, 155, 134, 0.3);
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Error state */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  padding: 30px 20px;
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+.error-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ff6b6b;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.error-message {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 12px;
+  max-width: 500px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.error-hint {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  display: inline-block;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .progress-indicator {
+    padding: 16px 20px;
+    margin-bottom: 25px;
+  }
+
+  .progress-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .progress-title {
+    font-size: 1rem;
+  }
+
+  .progress-count {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+
+  .progress-percentage {
+    font-size: 0.9rem;
+  }
+
+  .submit-section {
+    padding: 30px 0;
+  }
+
+  .submit-button {
+    padding: 14px 35px;
+    font-size: 1rem;
+    min-width: 180px;
+  }
+
+  .loading-container,
+  .error-container {
+    min-height: 350px;
+  }
+
+  .error-title {
+    font-size: 1.5rem;
+  }
+
+  .loading-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .progress-indicator {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+  }
+
+  .progress-title {
+    font-size: 0.9rem;
+  }
+
+  .progress-count {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+
+  .progress-bar {
+    height: 8px;
+  }
+
+  .progress-percentage {
+    font-size: 0.8rem;
+    min-width: 35px;
+  }
+
+  .submit-section {
+    padding: 25px 0;
+  }
+
+  .submit-button {
+    padding: 12px 30px;
+    font-size: 0.9rem;
+    min-width: 160px;
+  }
+
+  .loading-text {
+    font-size: 0.9rem;
+  }
+
+  .error-title {
+    font-size: 1.3rem;
+  }
+
+  .error-message {
+    font-size: 0.9rem;
+  }
+}

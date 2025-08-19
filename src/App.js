@@ -2,16 +2,17 @@ import './App.css';
 import Ballot from './Components/Ballot/Ballot';
 
 function App() {
-  // Feel free to remove the contents of the header tag to make more room for your code
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={'https://www.dailypay.com/wp-content/uploads/DailyPay-Logo-White.svg'} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-      </header>
-      <Ballot />
+      <div className="app-container">
+        <header className="app-header">
+          <h1 className="app-title">Movie Awards 2021</h1>
+          <p className="app-subtitle">Select your favorites in each category</p>
+        </header>
+        <main className="app-main">
+          <Ballot />
+        </main>
+      </div>
     </div>
   );
 }

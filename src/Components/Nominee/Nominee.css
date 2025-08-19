@@ -1,0 +1,260 @@
+.nominee-card {
+  background: rgba(0, 155, 134, 0.15);
+  border: 1px solid rgba(0, 155, 134, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 280px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+.nominee-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 155, 134, 0.1) 0%,
+    rgba(52, 172, 156, 0.05) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: -1;
+}
+
+.nominee-card:hover {
+  background: rgba(52, 172, 156, 0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 155, 134, 0.3);
+  border-color: rgba(52, 172, 156, 0.5);
+  opacity: 1;
+}
+
+.nominee-card:hover::before {
+  opacity: 1;
+}
+
+/* Dimmed state - only applies when there are selections */
+.nominee-card.dimmed {
+  opacity: 0.6;
+  filter: brightness(0.8) contrast(0.8);
+}
+
+.nominee-card.dimmed:hover {
+  opacity: 0.8;
+  filter: brightness(0.9) contrast(0.9);
+}
+
+.nominee-card.selected {
+  background: rgba(0, 155, 134, 0.3);
+  border-color: #009b86;
+  box-shadow: 0 0 20px rgba(0, 155, 134, 0.4), 0 8px 24px rgba(0, 155, 134, 0.3);
+  transform: translateY(-2px);
+  opacity: 1;
+  filter: none;
+}
+
+.nominee-card.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #009b86, #34ac9c);
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0, 155, 134, 0.4);
+  animation: checkmarkPulse 2s ease-in-out infinite;
+}
+
+@keyframes checkmarkPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.nominee-image-container {
+  width: 100%;
+  height: 180px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.2s ease;
+}
+
+.nominee-card:hover .nominee-image-container {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.nominee-card.selected .nominee-image-container {
+  box-shadow: 0 0 12px rgba(0, 155, 134, 0.3), 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.nominee-card.dimmed .nominee-image-container {
+  filter: brightness(0.8) contrast(0.8);
+}
+
+.nominee-card.dimmed:hover .nominee-image-container {
+  filter: brightness(0.9) contrast(0.9);
+}
+
+.nominee-image-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nominee-card:hover .nominee-image-container::before {
+  opacity: 1;
+}
+
+.nominee-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.nominee-card:hover .nominee-image {
+  transform: scale(1.05);
+}
+
+.nominee-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.nominee-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  line-height: 1.3;
+  word-wrap: break-word;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: color 0.2s ease;
+}
+
+.nominee-card:hover .nominee-title {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nominee-card.selected .nominee-title {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 155, 134, 0.3);
+}
+
+.nominee-card.dimmed .nominee-title {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.nominee-card.dimmed:hover .nominee-title {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Focus styles for accessibility */
+.nominee-card:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  transform: translateY(-2px);
+}
+
+/* Loading animation for images */
+.nominee-image-container::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid #009b86;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nominee-image-container.loading::after {
+  opacity: 1;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .nominee-card {
+    min-height: 240px;
+    padding: 12px;
+  }
+
+  .nominee-image-container {
+    height: 140px;
+  }
+
+  .nominee-title {
+    font-size: 0.85rem;
+  }
+
+  .nominee-card.selected::after {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nominee-card {
+    min-height: 200px;
+    padding: 10px;
+  }
+
+  .nominee-image-container {
+    height: 120px;
+  }
+
+  .nominee-title {
+    font-size: 0.8rem;
+  }
+
+  .nominee-card.selected::after {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+}
